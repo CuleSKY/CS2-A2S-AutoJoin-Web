@@ -1,0 +1,64 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CS2 A2S AutoJoin MVP</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="panel">
+      <h1>CS2 Web AutoJoin</h1>
+      <p class="hint">仅用于空位监控与合法连接触发，不做任何绕规则行为。</p>
+
+      <div class="form-grid">
+        <label for="connectStr">connectStr (域名:PORT / IP:PORT / connect ...)</label>
+        <input id="connectStr" type="text" placeholder="例如: my.server.com:27015 或 connect my.server.com:27015" />
+
+        <label for="steamId">steamId (可选)</label>
+        <input id="steamId" type="text" placeholder="为空时使用 steam://rungameid/730//+connect ..." />
+
+        <label for="startPlayers">开始挤服人数 (45-65)</label>
+        <input id="startPlayers" type="number" min="45" max="65" step="1" value="63" />
+      </div>
+
+      <div class="actions">
+        <button id="btnStart" class="btn btn-primary">开始自动挤服</button>
+        <button id="btnStop" class="btn">停止</button>
+        <button id="btnCopy" class="btn">复制控制台命令</button>
+        <button id="btnManual" class="btn">手动连接</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>实时状态</h2>
+      <div class="stats">
+        <div class="stat-item">
+          <span class="label">Players</span>
+          <span id="playersValue" class="value">-</span>
+        </div>
+        <div class="stat-item">
+          <span class="label">Max Players</span>
+          <span id="maxPlayersValue" class="value">-</span>
+        </div>
+        <div class="stat-item">
+          <span class="label">Status</span>
+          <span id="statusValue" class="value status-badge status-unknown">UNKNOWN</span>
+        </div>
+        <div class="stat-item">
+          <span class="label">最近更新时间</span>
+          <span id="updatedAtValue" class="value">-</span>
+        </div>
+        <div class="stat-item">
+          <span class="label">挤服尝试次数（WS推送次数）</span>
+          <span id="autoCountValue" class="value">0</span>
+        </div>
+      </div>
+      <p id="errorText" class="error"></p>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
