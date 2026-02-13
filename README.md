@@ -21,7 +21,7 @@ python app.py
 
 启动后打开：`http://localhost:<PORT>/`
 
-默认端口为 `8080`，可在 `.env` 覆盖（参考 `.env.example`）。
+默认端口为 `8000`，可在 `.env` 覆盖（参考 `.env`）。
 
 ## 输入与连接行为
 
